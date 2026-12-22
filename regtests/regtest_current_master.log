@@ -1,0 +1,219 @@
+*************************** Testing started ****************************
+
+----------------------------- Settings ---------------------------------
+MPI ranks:      2
+OpenMP threads: 2
+GPU devices:    0
+Workers:        1
+Timeout [s]:    150
+Work base dir:  /scratch/...
+MPI exec:       mpiexec -n {N} --bind-to none
+Smoke test:     False
+Valgrind:       False
+Keepalive:      False
+Flag slow:      False
+Debug:          False
+Binary dir:     /scratch/...
+CP2K data dir:  /scratch/...
+VERSION:        psmp
+Flags:          omp,libint,fftw3,libxc,libxc_gpu,parallel,scalapack,spglib,openblas,libwignernj
+------------------------------------------------------------------------
+Copying test files ... done
+Skipping UNIT/nequip_unittest because its requirements are not satisfied.
+Skipping UNIT/gx_ac_unittest because its requirements are not satisfied.
+Skipping QMMM/QS/regtest-mpi because its requirements are not satisfied.
+Skipping QS/regtest-libgint because its requirements are not satisfied.
+Skipping MIMIC/regtest-qmmm because its requirements are not satisfied.
+Skipping TMC/regtest_ana_on_the_fly because its requirements are not satisfied.
+Skipping QS/regtest-cusolver because its requirements are not satisfied.
+Skipping QS/regtest-dlaf because its requirements are not satisfied.
+Skipping QS/regtest-dlaf-2 because its requirements are not satisfied.
+Skipping QS/regtest-openpmd because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-cuda because its requirements are not satisfied.
+Skipping QS/regtest-pexsi because its requirements are not satisfied.
+Skipping Fist/regtest-deepmd because its requirements are not satisfied.
+Skipping Fist/regtest-quip because its requirements are not satisfied.
+Skipping QS/regtest-skala-cuda because its requirements are not satisfied.
+Skipping QS/regtest-ec because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m1 because its requirements are not satisfied.
+Skipping QS/regtest-gpw-1 because its requirements are not satisfied.
+Skipping SIRIUS/regtest-1 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m4 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m3 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-base because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m2 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-gth because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-1 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0 because its requirements are not satisfied.
+Skipping QS/regtest-libxc because its requirements are not satisfied.
+Skipping QS/regtest-gapw because its requirements are not satisfied.
+Skipping QS/regtest-gw-kpoints because its requirements are not satisfied.
+Skipping QS/regtest-dft-vdw-corr-4 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d4-auto-ref because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1-grad because its requirements are not satisfied.
+Skipping QS/regtest-mp2-grad-1 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-coords because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-ecp because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3bj-s-ref because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-mol because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1-periodic because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3-lib-ref because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-mech because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-cdft because its requirements are not satisfied.
+Skipping DFTB/regtest-scc-1-4 because its requirements are not satisfied.
+Skipping xTB/regtest-3-spglib because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-3 because its requirements are not satisfied.
+Skipping QS/regtest-smeagol-2 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3bj-lib-ref because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-5 because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-2 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-ae-kp because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3-s-ref because its requirements are not satisfied.
+Skipping QS/regtest-elpa because its requirements are not satisfied.
+Skipping QS/regtest-rpa-sigma because its requirements are not satisfied.
+Skipping QS/regtest-elpa-qr because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-4 because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-api because its requirements are not satisfied.
+Skipping QS/regtest-pao-5 because its requirements are not satisfied.
+Skipping LIBTEST/libvori because its requirements are not satisfied.
+Skipping QS/regtest-gapw-lsroks-skala because its requirements are not satisfied.
+Skipping LIBTEST/libbqb because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-ipea1 because its requirements are not satisfied.
+Skipping xTB/regtest-stda because its requirements are not satisfied.
+Skipping QS/regtest-trexio because its requirements are not satisfied.
+Skipping QS/regtest-as-qcschema because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-gth because its requirements are not satisfied.
+Skipping QS/regtest-as-fci because its requirements are not satisfied.
+Skipping QS/regtest-as-ensemble because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-d because its requirements are not satisfied.
+Skipping Fist/regtest-ace because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-ecp because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gradients because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-api-debug because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-base because its requirements are not satisfied.
+Skipping QS/regtest-rtbse-gxac because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gpw-nlcc because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-model because its requirements are not satisfied.
+Skipping QS/regtest-gapw-lsroks-gauxc-pbe because its requirements are not satisfied.
+Skipping Fist/regtest-nequip because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-skala because its requirements are not satisfied.
+Skipping QS/regtest-trexio-2 because its requirements are not satisfied.
+Skipping Fist/regtest-allegro because its requirements are not satisfied.
+Skipping QMMM/xTB/regtest-tblite because its requirements are not satisfied.
+Skipping QS/regtest-elpa-2 because its requirements are not satisfied.
+Skipping QS/regtest-eht-guess because its requirements are not satisfied.
+Skipping Fist/regtest-mace because its requirements are not satisfied.
+Skipping Fist/regtest-plumed2 because its requirements are not satisfied.
+Skipping 504 test directories because of --restrictdir.
+Launched 2 test directories and 1 worker...
+
+>>> /scratch/...
+    NaCl_fe.inp                                                                            1.270033791           OK (   7.92 sec)
+    water_3_ddist.inp                                                                    0.01243314906           OK (   7.77 sec)
+    JAC_distr.inp                                                                         -123.3535437           OK (  12.16 sec)
+    cf_genpot.inp                                                                        -0.4377479285           OK (   7.60 sec)
+    Si_tersoff_rcut.inp                                                                   -4.410687231           OK (   7.74 sec)
+    Si_tersoff.inp                                                                        -4.410687231           OK (   7.85 sec)
+    Si_tersoff_2.inp                                                                      -1.687751308           OK (   8.38 sec)
+    Si_tersoff_3.inp                                                                      -7.597279448           OK (   7.68 sec)
+    C_tersoff.inp                                                                         -97.15456117           OK (   7.50 sec)
+    SiH_tersoff.inp                                                                       -3.433439655           OK (   7.48 sec)
+    Si_tersoff_coulomb.inp:M011                                                                  0.125           OK (   7.62 sec)
+    Si_tersoff_coulomb.inp:FIST_atom_1_force_x                                               -0.015625           OK
+    ethene_colv1_g.inp                                                                  0.006465626681           OK (   7.66 sec)
+    ethene_colv2_g.inp                                                                   0.01767438685           OK (   7.64 sec)
+    nh3-meta-1_g.inp                                                                      0.1103559725           OK (   7.67 sec)
+    water_3_ddist_g.inp                                                                  0.01243314906           OK (   7.86 sec)
+    water_3_dist_g.inp                                                                 -0.000146090953           OK (   7.66 sec)
+    water_3_dist_centers.inp                                                           0.0001236953569           OK (   7.81 sec)
+    water_3_dist_centers2.inp                                                            0.00111776817           OK (   7.95 sec)
+    water_3_dist_centers3.inp                                                            0.00396688629           OK (   7.81 sec)
+    cubane_15.inp                                                                         0.1143720593           OK (   7.69 sec)
+    cubane_0.inp                                                                          0.1143720593           OK (   7.66 sec)
+    pdb_kind_mass.inp                                                                                2           OK (   7.48 sec)
+    cf_genpot_debug.inp                                                                              -           OK (   7.63 sec)
+    uo2_buckmorse_nve.inp                                                                 -50.76838906           OK (   7.89 sec)
+    water_3_dist_xyz.inp                                                               0.0003678361904           OK (   7.97 sec)
+    argon_ext.inp                                                                        0.01844193736           OK (   7.78 sec)
+    argon_tfunc.inp                                                                      -0.2201325116           OK (   7.91 sec)
+    extern_pot-test-01.inp                                                                -2.373498312           OK (   7.52 sec)
+    extern_pot-test-02.inp                                                                -2.373498312           OK (   7.55 sec)
+    extern_pot-test-03.inp                                                                -2.373498312           OK (   7.46 sec)
+    ext_pot_all_then_list.inp:M011                                                         4.868897308 WRONG RESULT (   7.58 sec)
+    ext_pot_all_then_list.inp:FIST_atom_1_force_x                                         -0.144371079 WRONG RESULT
+    siepmann_sprik_top.inp                                                              -0.01384878753           OK (   7.53 sec)
+    siepmann_sprik_fcc.inp                                                             -0.005610226234           OK (   7.41 sec)
+    siepmann_sprik_OH.inp                                                               -0.07573957237           OK (   7.51 sec)
+    siepmann_sprik_H3O.inp                                                              -0.05598291509           OK (   7.62 sec)
+    siepmann_sprik_O.inp                                                                -0.05762036807           OK (   7.61 sec)
+    tabpot_total.inp                                                                      -2.196556655           OK (   7.56 sec)
+    tabpot_cgo-cgo.inp                                                                     1.822518209           OK (   7.46 sec)
+    tabpot_cgo-res.inp                                                                    -6.383543979           OK (   7.38 sec)
+    tabpot_res-res.inp                                                                     2.364469116           OK (   7.52 sec)
+<<< /scratch/... (1 of 2) done in 311.49 sec
+>>> /scratch/...
+    silicon_cluster.inp                                                                   -13.98706286           OK (   7.43 sec)
+    silicon_cluster_2.inp                                                                  -14.1634971           OK (   7.59 sec)
+    silicon_cluster_3.inp                                                                 -14.50127167           OK (   7.37 sec)
+    silicon_cluster_4.inp                                                                 -14.55157919           OK (   7.72 sec)
+    silicon_cluster_5.inp                                                                 -14.56592322           OK (   7.38 sec)
+    silicon_cluster_6.inp                                                                 -14.56325081           OK (   7.56 sec)
+    al2o3.inp                                                                             -281.4952845           OK (   7.78 sec)
+    al2o3-res.inp                                                                         -281.5175187           OK (   8.04 sec)
+    nh3_4x6.inp                                                                          -0.6090690347           OK (   7.60 sec)
+    nh3_4x6_npt.inp                                                                      -0.6125676353           OK (   7.50 sec)
+    nh3_dist.inp                                                                         -0.6090687766           OK (   7.51 sec)
+    nh3_dist_npt.inp                                                                     -0.6125675494           OK (   7.48 sec)
+    cu_eam_0.inp                                                                           0.165412608           OK (   7.37 sec)
+    cu_eam_1.inp                                                                          -4.097149918           OK (   7.60 sec)
+    cu_eam_2.inp                                                                          -4.096778366           OK (   7.44 sec)
+    cu_eam_3.inp                                                                        -0.08911861109           OK (   7.60 sec)
+    NaCl.inp                                                                              -75.42718738           OK (   7.52 sec)
+    NaCl-H2O.inp                                                                          -8.480018753           OK (   7.44 sec)
+    water_2_TS.inp                                                                        -0.000702308           OK (   8.00 sec)
+    water_2_TS_CG.inp                                                                    -0.0034700359           OK (   8.87 sec)
+    argon.inp                                                                            -0.0001787063           OK (   7.32 sec)
+    2d_pot.inp                                                                           -0.3565466437           OK (   7.49 sec)
+    ace_ala_nme.inp                                                                      -0.1185297913           OK (   7.48 sec)
+    ace_ala_nme-ambconn.inp                                                              -0.1185297909           OK (   7.50 sec)
+    ace_ala_nme-amber.inp                                                                -0.1090612671           OK (   7.58 sec)
+    amber-kind-collision.inp                                                             -0.1104341876           OK (   7.59 sec)
+    agpt.inp                                                                              -2.920773279           OK (   7.58 sec)
+    flibe_nopol.inp                                                                      0.01126002809           OK (   7.42 sec)
+    fli_nopol_small1.inp                                                                   2.935980451           OK (   7.51 sec)
+    fli_nopol_small2.inp                                                                0.008731955712           OK (   7.45 sec)
+    fli_nopol_small3.inp                                                               3.641354401e-06           OK (   7.41 sec)
+    ch4_no_dihedrals.inp                                                               0.0003547017347           OK (   7.42 sec)
+<<< /scratch/... (2 of 2) done in 242.55 sec
+------------------------------- Errors ---------------------------------
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+/scratch/...
+Spec: {'matcher': 'M011', 'tol': 1e-12, 'ref': 11.438543511364513}
+Difference too large: 5.74e-01 > 1e-12, value: 4.868897308238423.
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+/scratch/...
+Spec: {'matcher': 'FIST_atom_1_force_x', 'tol': 1e-08, 'ref': -0.0943710789}
+Difference too large: 5.30e-01 > 1e-08, value: -0.144371079.
+
+
+------------------------------- Timings --------------------------------
+Plot: name="timings", title="Timing Distribution", ylabel="time [s]"
+PlotPoint: name="100th_percentile", plot="timings", label="100th %ile", y=12.16, yerr=0.0
+PlotPoint: name="99th_percentile", plot="timings", label="99th %ile", y=9.82, yerr=0.0
+PlotPoint: name="98th_percentile", plot="timings", label="98th %ile", y=8.66, yerr=0.0
+PlotPoint: name="95th_percentile", plot="timings", label="95th %ile", y=8.02, yerr=0.0
+PlotPoint: name="90th_percentile", plot="timings", label="90th %ile", y=7.92, yerr=0.0
+PlotPoint: name="80th_percentile", plot="timings", label="80th %ile", y=7.78, yerr=0.0
+
+------------------------------- Summary --------------------------------
+Number of FAILED  tests 0
+Number of WRONG   tests 2
+Number of CORRECT tests 72
+Total number of   tests 74
+
+Summary: correct: 72 / 74; wrong: 2; 10min
+Status: FAILED
+
+*************************** Testing ended ******************************

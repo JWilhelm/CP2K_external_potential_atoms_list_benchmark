@@ -1,0 +1,45 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE ENERGY_FORCE
+&END GLOBAL
+&FORCE_EVAL
+  METHOD QUICKSTEP
+  &DFT
+    &QS
+      METHOD xTB
+      &XTB
+      &END XTB
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-9
+      MAX_SCF 100
+      SCF_GUESS MOPAC
+      &MIXING
+        ALPHA 0.2
+        METHOD DIRECT_P_MIXING
+      &END MIXING
+    &END SCF
+  &END DFT
+  &PRINT
+    &FORCES ON
+      NDIGITS 10
+    &END FORCES
+  &END PRINT
+  &SUBSYS
+    &CELL
+      ABC [bohr] 40.0 40.0 40.0
+      PERIODIC NONE
+    &END CELL
+    &COORD
+      UNIT bohr
+      O 10.10 10.00 10.00
+      C 12.42 10.00 10.00
+      H 13.53 11.78 10.00
+      H 13.53 8.22 10.00
+      O 11.00 10.50 16.00
+      H 10.20 11.90 15.20
+      H 12.70 10.90 16.50
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

@@ -1,0 +1,100 @@
+diff --git a/src/external_potential_methods.F b/src/external_potential_methods.F
+index 5cc58a5f32..21b1213ff1 100644
+--- a/src/external_potential_methods.F
++++ b/src/external_potential_methods.F
+@@ -71,7 +71,6 @@ CONTAINS
+       TYPE(particle_list_type), POINTER                  :: particles
+       TYPE(section_vals_type), POINTER                   :: ext_pot_section
+ 
+-      useall = .FALSE.
+       CALL timeset(routineN, handle)
+       NULLIFY (logger, subsys, particles, ext_pot_section, nparticle)
+       ext_pot_section => section_vals_get_subs_vals(force_env%force_env_section, &
+@@ -98,10 +97,9 @@ CONTAINS
+             nparticle(natom + 1:natom + SIZE(iatms)) = iatms
+             natom = natom + SIZE(iatms)
+          END DO
+-         IF (a_var == 0) THEN
+-            natom = particles%n_els
+-            useall = .TRUE.
+-         END IF
++         ! A section without ATOMS_LIST acts on all atoms
++         useall = (a_var == 0)
++         IF (useall) natom = particles%n_els
+          DO i = 1, natom
+             IF (useall) THEN
+                iatom = i
+diff --git a/tests/Fist/regtest-6/TEST_FILES.toml b/tests/Fist/regtest-6/TEST_FILES.toml
+index 912baa0bf4..bc914437a6 100644
+--- a/tests/Fist/regtest-6/TEST_FILES.toml
++++ b/tests/Fist/regtest-6/TEST_FILES.toml
+@@ -43,6 +43,11 @@
+ "extern_pot-test-01.inp"    = [{matcher = "M002", tol = 1.0E-14, ref = -0.237349831229E+01}]
+ "extern_pot-test-02.inp"    = [{matcher = "M002", tol = 1.0E-14, ref = -0.237349831229E+01}]
+ "extern_pot-test-03.inp"    = [{matcher = "M002", tol = 1.0E-14, ref = -0.237349831229E+01}]
++#external potential on all atoms, then a second one on a list of atoms
++"ext_pot_all_then_list.inp" = [
++  {matcher = "M011", tol = 1.0E-12, ref = 11.438543511364513},
++  {matcher = "FIST_atom_1_force_x", tol = 1.0E-8, ref = -9.43710789E-02},
++]
+ #Siepmann-Sprik potential test
+ "siepmann_sprik_top.inp"    = [{matcher = "M002", tol = 1.0E-14, ref = -0.138487875314E-01}]
+ "siepmann_sprik_fcc.inp"    = [{matcher = "M002", tol = 1.0E-14, ref = -0.561022623398E-02}]
+diff --git a/tests/Fist/regtest-6/ext_pot_all_then_list.inp b/tests/Fist/regtest-6/ext_pot_all_then_list.inp
+new file mode 100644
+index 0000000000..0c49c5cea2
+--- /dev/null
++++ b/tests/Fist/regtest-6/ext_pot_all_then_list.inp
+@@ -0,0 +1,52 @@
++&GLOBAL
++  PROJECT ext_pot_all_then_list
++  RUN_TYPE ENERGY_FORCE
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD FIST
++  # acts on all atoms
++  &EXTERNAL_POTENTIAL
++    FUNCTION 0.01*X^2+0.02*Y^2
++  &END EXTERNAL_POTENTIAL
++  # acts on atom 3 only
++  &EXTERNAL_POTENTIAL
++    ATOMS_LIST 3
++    FUNCTION 0.05*X+0.03*Z^2
++  &END EXTERNAL_POTENTIAL
++  &MM
++    &FORCEFIELD
++      &CHARGE
++        ATOM Ar
++        CHARGE 0.0
++      &END CHARGE
++      &NONBONDED
++        &LENNARD-JONES
++          ATOMS Ar Ar
++          EPSILON 119.8
++          RCUT 8.4
++          SIGMA 3.405
++        &END LENNARD-JONES
++      &END NONBONDED
++    &END FORCEFIELD
++    &POISSON
++      &EWALD
++        EWALD_TYPE none
++      &END EWALD
++    &END POISSON
++  &END MM
++  &PRINT
++    &FORCES ON
++    &END FORCES
++  &END PRINT
++  &SUBSYS
++    &CELL
++      ABC 10.0 10.0 10.0
++    &END CELL
++    &COORD
++      Ar 2.5 2.5 2.0
++      Ar 5.0 5.0 5.0
++      Ar 4.0 2.0 8.0
++    &END COORD
++  &END SUBSYS
++&END FORCE_EVAL

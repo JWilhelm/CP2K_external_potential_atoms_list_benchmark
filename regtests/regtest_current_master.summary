@@ -1,0 +1,11 @@
+    argon_ext.inp                                                                        0.01844193736           OK (   7.78 sec)
+    extern_pot-test-01.inp                                                                -2.373498312           OK (   7.52 sec)
+    extern_pot-test-02.inp                                                                -2.373498312           OK (   7.55 sec)
+    extern_pot-test-03.inp                                                                -2.373498312           OK (   7.46 sec)
+    ext_pot_all_then_list.inp:M011                                                         4.868897308 WRONG RESULT (   7.58 sec)
+    ext_pot_all_then_list.inp:FIST_atom_1_force_x                                         -0.144371079 WRONG RESULT
+    2d_pot.inp                                                                           -0.3565466437           OK (   7.49 sec)
+/scratch/...
+/scratch/...
+Summary: correct: 72 / 74; wrong: 2; 10min
+Status: FAILED

@@ -1,0 +1,92 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE ENERGY_FORCE
+&END GLOBAL
+&FORCE_EVAL
+  &EXTERNAL_POTENTIAL
+    ATOMS_LIST 1 2 3
+    FUNCTION 0.01*X**2 + 0.02*Y**2
+  &END EXTERNAL_POTENTIAL
+  &EXTERNAL_POTENTIAL
+    ATOMS_LIST 2 3 4
+    FUNCTION 0.03*Z**2 + 0.005*X
+  &END EXTERNAL_POTENTIAL
+  METHOD FIST
+  &MM
+    &FORCEFIELD
+      &BEND
+        ATOMS H O H
+        K [au_e*rad^-2] 0.07
+        THETA0 [rad] 1.911
+      &END BEND
+      &BOND
+        ATOMS H O
+        K [au_e*au_l^-2] 0.5
+        R0 [au_l] 1.81
+      &END BOND
+      &CHARGE
+        ATOM O
+        CHARGE -0.82
+      &END CHARGE
+      &CHARGE
+        ATOM H
+        CHARGE 0.41
+      &END CHARGE
+      &NONBONDED
+        &LENNARD-JONES
+          ATOMS O O
+          EPSILON [kcalmol] 0.1554
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 3.166
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS O H
+          EPSILON [kcalmol] 0.0
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS H H
+          EPSILON [kcalmol] 0.0
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 1.0
+        &END LENNARD-JONES
+      &END NONBONDED
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        ALPHA 0.44
+        EWALD_TYPE ewald
+        GMAX 21
+      &END EWALD
+    &END POISSON
+  &END MM
+  &PRINT
+    &FORCES ON
+      NDIGITS 10
+    &END FORCES
+  &END PRINT
+  &SUBSYS
+    &CELL
+      ABC [bohr] 40.0 40.0 40.0
+    &END CELL
+    &COORD
+      UNIT bohr
+      O 4.00 4.00 4.00
+      H 5.50 5.10 4.00
+      H 2.50 5.10 4.00
+      O 9.50 5.00 6.50
+      H 10.40 6.50 7.10
+      H 10.30 3.60 7.40
+      O 5.00 10.00 8.00
+      H 6.00 10.50 9.50
+      H 3.40 10.60 8.60
+    &END COORD
+    &TOPOLOGY
+      &GENERATE
+        CREATE_MOLECULES
+      &END GENERATE
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL
